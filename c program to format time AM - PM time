@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <time.h>   
+#define TIME_STRING_SIZE 50 
+void format_current_time_ampm() {
+    time_t currentTime;
+    time(&currentTime); 
+    struct tm *localTime = localtime(&currentTime);
+    if (localTime == NULL) {
+        perror("Error converting time to local time structure");
+        return;
+    }
+    char timeString[TIME_STRING_SIZE];
+    size_t bytes_written = strftime(
+        timeString,              
+        TIME_STRING_SIZE,        
+        "%I:%M:%S %p",           
+        localTime                
+    );
+    if (bytes_written > 0) {
+        printf("Current Local Time (12-Hour AM/PM Format): %s\n", timeString);
+    } else {
+        fprintf(stderr, "Error: Time formatting failed or buffer was too small.\n");
+    }
+}
+
+int main() {
+    printf("--- C Program to Format Time (AM/PM) ---\n");
+    format_current_time_ampm();
+    return 0;
+}
